@@ -57,8 +57,8 @@ public class SeleccionarSintomas extends javax.swing.JFrame {
 
         jScrollPane2 = new javax.swing.JScrollPane();
         jList1 = new javax.swing.JList<>();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        botonLimpiarSintomas = new javax.swing.JButton();
+        botonGenerarDiagnostico = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -69,17 +69,17 @@ public class SeleccionarSintomas extends javax.swing.JFrame {
         });
         jScrollPane2.setViewportView(jList1);
 
-        jButton1.setText("Limpiar Sintomas");
-        jButton1.addMouseListener(new java.awt.event.MouseAdapter() {
+        botonLimpiarSintomas.setText("Limpiar Sintomas");
+        botonLimpiarSintomas.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jButton1MouseClicked(evt);
+                botonLimpiarSintomasMouseClicked(evt);
             }
         });
 
-        jButton2.setText("Generar Diagnostico");
-        jButton2.addMouseListener(new java.awt.event.MouseAdapter() {
+        botonGenerarDiagnostico.setText("Generar Diagnostico");
+        botonGenerarDiagnostico.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jButton2MouseClicked(evt);
+                botonGenerarDiagnosticoMouseClicked(evt);
             }
         });
 
@@ -90,9 +90,9 @@ public class SeleccionarSintomas extends javax.swing.JFrame {
             .addComponent(jScrollPane2)
             .addGroup(layout.createSequentialGroup()
                 .addGap(45, 45, 45)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(botonLimpiarSintomas, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(31, 31, 31)
-                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 167, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(botonGenerarDiagnostico, javax.swing.GroupLayout.PREFERRED_SIZE, 167, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(66, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -101,8 +101,8 @@ public class SeleccionarSintomas extends javax.swing.JFrame {
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 382, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(botonGenerarDiagnostico, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(botonLimpiarSintomas, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(0, 28, Short.MAX_VALUE))
         );
 
@@ -119,7 +119,7 @@ public class SeleccionarSintomas extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_jList1MouseClicked
 
-    private void jButton1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton1MouseClicked
+    private void botonLimpiarSintomasMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_botonLimpiarSintomasMouseClicked
 
         for (int i = 0; i < listModel.size(); i++) {
             CheckableItem it = listModel.getElementAt(i);
@@ -128,9 +128,9 @@ public class SeleccionarSintomas extends javax.swing.JFrame {
             }
         }
         jList1.repaint();
-    }//GEN-LAST:event_jButton1MouseClicked
+    }//GEN-LAST:event_botonLimpiarSintomasMouseClicked
 
-    private void jButton2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton2MouseClicked
+    private void botonGenerarDiagnosticoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_botonGenerarDiagnosticoMouseClicked
 
         List<Sintoma> seleccionados = new ArrayList<>();
         for (int i = 0; i < listModel.size(); i++) {
@@ -148,7 +148,6 @@ public class SeleccionarSintomas extends javax.swing.JFrame {
         if (paciente == null) {
             return;
         }
-
         try {
             List<Enfermedad> posibles = Experto.diagnosticarEnfermedad(seleccionados);
             if (posibles.isEmpty()) {
@@ -158,7 +157,7 @@ public class SeleccionarSintomas extends javax.swing.JFrame {
             List<Sintoma> sintomasSeleccionados = new ArrayList<>(seleccionados);
             java.awt.EventQueue.invokeLater(new Runnable() {
                 public void run() {
-                    new Diagnostico(paciente, posibles, sintomasSeleccionados).setVisible(true);
+                    new DiagnosticoVista(paciente, posibles, sintomasSeleccionados).setVisible(true);
                 }
             });
             this.dispose();
@@ -167,11 +166,11 @@ public class SeleccionarSintomas extends javax.swing.JFrame {
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Error al obtener diagnóstico: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
-    }//GEN-LAST:event_jButton2MouseClicked
+    }//GEN-LAST:event_botonGenerarDiagnosticoMouseClicked
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
+    private javax.swing.JButton botonGenerarDiagnostico;
+    private javax.swing.JButton botonLimpiarSintomas;
     private javax.swing.JList<CheckableItem> jList1;
     private javax.swing.JScrollPane jScrollPane2;
     // End of variables declaration//GEN-END:variables

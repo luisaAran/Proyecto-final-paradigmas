@@ -23,6 +23,7 @@ public class MySQL {
         }
     }
     public static MySQL getInstancia(){
+        
         if(instancia == null){
             instancia = new MySQL();
         }

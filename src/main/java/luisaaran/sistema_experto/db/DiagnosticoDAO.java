@@ -49,7 +49,6 @@ public class DiagnosticoDAO {
             int pacienteId = asegurarPaciente(paciente);
             asegurarEnfermedades(enfermedades);
             asegurarSintomas(sintomas);
-
             int diagnosticoId = insertarDiagnostico(pacienteId);
             vincularEnfermedades(diagnosticoId, enfermedades);
             vincularSintomas(diagnosticoId, sintomas);

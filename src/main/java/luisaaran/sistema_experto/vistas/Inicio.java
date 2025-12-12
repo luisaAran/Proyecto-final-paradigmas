@@ -182,7 +182,6 @@ public class Inicio extends javax.swing.JFrame {
                 new SeleccionarSintomas().setVisible(true);
             }
         });
-        this.dispose();
     }//GEN-LAST:event_botonDiagnosticarActionPerformed
 
     private void botonBuscarDiagnosticoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonBuscarDiagnosticoActionPerformed
@@ -272,7 +271,6 @@ public class Inicio extends javax.swing.JFrame {
         aplicarRendererTextoLargo(tabla, 1);
         aplicarRendererTextoLargo(tabla, 2);
         aplicarRendererTextoLargo(tabla, 3);
-
         JDialog dialogo = new JDialog(this, "Diagnósticos de " + nombre + " (" + edad + ")", true);
         dialogo.getContentPane().add(new JScrollPane(tabla));
 
@@ -480,7 +478,7 @@ public class Inicio extends javax.swing.JFrame {
 
     private void mostrarEstadisticas() {
         DiagnosticoDAO dao = new DiagnosticoDAO();
-        List<EstadisticaItem> topSintomas = dao.obtenerSintomasFrecuentes(5);
+        List<EstadisticaItem> topSintomas = dao.obtenerSintomasFrecuentes(10);
         List<EstadisticaItem> topEnfermedades = dao.obtenerEnfermedadesFrecuentes(5);
 
         JDialog dialogo = new JDialog(this, "Estadísticas de diagnósticos", true);

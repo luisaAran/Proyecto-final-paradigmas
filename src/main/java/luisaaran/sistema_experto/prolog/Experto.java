@@ -208,6 +208,4 @@ public class Experto {
         }
         return unicas;
     }
-
-    // Normalización movida a TextUtils.normalizeForProlog
 }

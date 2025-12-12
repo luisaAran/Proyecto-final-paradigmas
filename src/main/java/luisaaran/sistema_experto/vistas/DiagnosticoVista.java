@@ -17,13 +17,13 @@ import luisaaran.sistema_experto.entidades.Enfermedad;
 import luisaaran.sistema_experto.entidades.Paciente;
 import luisaaran.sistema_experto.entidades.Sintoma;
 import luisaaran.sistema_experto.db.DiagnosticoDAO;
+import luisaaran.sistema_experto.entidades.Diagnostico;
 import luisaaran.sistema_experto.utilidades.ValidacionesEntrada;
-
 /**
  *
  * @author luisaAran
  */
-public class Diagnostico extends javax.swing.JFrame {
+public class DiagnosticoVista extends javax.swing.JFrame {
 
     private final List<Enfermedad> diagnosticoEnfermedades;
     private final List<Sintoma> sintomasIngresados;
@@ -33,7 +33,7 @@ public class Diagnostico extends javax.swing.JFrame {
     /**
      * Creates new form Diagnostico
      */
-    public Diagnostico(Paciente paciente, List<Enfermedad> enfermedades, List<Sintoma> sintomasIngresados) {
+    public DiagnosticoVista(Paciente paciente, List<Enfermedad> enfermedades, List<Sintoma> sintomasIngresados) {
         initComponents();
         this.diagnosticoEnfermedades = enfermedades;
         this.sintomasIngresados = sintomasIngresados;
@@ -304,10 +304,10 @@ public class Diagnostico extends javax.swing.JFrame {
             return;
         }
         try {
-            luisaaran.sistema_experto.entidades.Diagnostico diag = new luisaaran.sistema_experto.entidades.Diagnostico();
+            Diagnostico diag = new Diagnostico();
             diag.setEnfermedadesDiagnostico(diagnosticoEnfermedades);
             diag.setSintomasIngresados(sintomasIngresados);
-            luisaaran.sistema_experto.entidades.Diagnostico guardado = diagnosticoDAO.guardarDiagnostico(paciente, diag);
+            Diagnostico guardado = diagnosticoDAO.guardarDiagnostico(paciente, diag);
             JOptionPane.showMessageDialog(this, "Diagnóstico guardado con id " + guardado.getId(), "Éxito", JOptionPane.INFORMATION_MESSAGE);
         } catch (RuntimeException ex) {
             JOptionPane.showMessageDialog(this, "Error al guardar diagnóstico: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
